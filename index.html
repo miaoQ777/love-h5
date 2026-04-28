@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<title>别让缘分停在"下次" · 白沙门海滩单身派对</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+ 
+:root {
+  --ocean-deep: #050d1a;
+  --ocean-mid: #0a1f35;
+  --ocean-light: #0e3254;
+  --fire-red: #ff4d1a;
+  --fire-orange: #ff8c38;
+  --fire-yellow: #ffd166;
+  --fire-warm: #ffb347;
+  --sand: #f5deb3;
+  --sand-light: #fef3dc;
+  --white: #ffffff;
+  --muted: rgba(255,255,255,0.5);
+  --text: rgba(255,255,255,0.88);
+}
+ 
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+ 
+html { scroll-behavior: smooth; }
+ 
+body {
+  background: var(--ocean-deep);
+  color: var(--text);
+  font-family: 'Noto Sans SC', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+ 
+/* ───── 波浪画布 ───── */
+#waveCanvas {
+  position: fixed;
+  bottom: 0; left: 0;
+  width: 100%; height: 220px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.18;
+}
+ 
+/* ───── 星空 ───── */
+#starCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+ 
+.page { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; }
+ 
+/* ───── HERO ───── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 28px 48px;
+  text-align: center;
+  position: relative;
+}
+ 
+.hero::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 200px;
+  background: linear-gradient(to top, var(--ocean-deep), transparent);
+  pointer-events: none;
+}
+ 
+/* 篝火动画 */
+.campfire {
+  margin-bottom: 32px;
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+ 
+.fire-ring {
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,140,56,0.4) 0%, transparent 70%);
+  animation: pulse 2s ease-in-out infinite;
+}
+ 
+.flame {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 0;
+}
+ 
+.flame-main {
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 28px; height: 44px;
+  background: linear-gradient(to top, var(--fire-red), var(--fire-orange), var(--fire-yellow));
+  border-radius: 50% 50% 30% 30% / 60% 60% 40% 40%;
+  animation: flicker 0.8s ease-in-out infinite alternate;
+  filter: blur(1px);
+}
+ 
+.flame-left {
+  position: absolute;
+  bottom: 0; left: calc(50% - 14px);
+  width: 18px; height: 32px;
+  background: linear-gradient(to top, var(--fire-red), var(--fire-orange));
+  border-radius: 50% 50% 30% 30% / 60% 60% 40% 40%;
+  animation: flicker 0.6s ease-in-out infinite alternate-reverse;
+  filter: blur(1.5px);
+  opacity: 0.7;
+}
+ 
+.flame-right {
+  position: absolute;
+  bottom: 0; left: calc(50% - 4px);
+  width: 18px; height: 28px;
+  background: linear-gradient(to top, var(--fire-red), var(--fire-yellow));
+  border-radius: 50% 50% 30% 30% / 60% 60% 40% 40%;
+  animation: flicker 1s ease-in-out infinite alternate;
+  filter: blur(1.5px);
+  opacity: 0.7;
+}
+ 
+.log {
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 50px; height: 10px;
+  background: #3d1f0a;
+  border-radius: 5px;
+}
+.log::before {
+  content:'';
+  position: absolute;
+  width: 40px; height: 9px;
+  background: #4a2510;
+  border-radius: 5px;
+  top: -4px; left: 5px;
+  transform: rotate(-20deg);
+}
+ 
+@keyframes flicker {
+  0%   { transform: translateX(-50%) scaleX(1)   scaleY(1)   skewX(0deg); }
+  100% { transform: translateX(-50%) scaleX(0.85) scaleY(1.08) skewX(3deg); }
+}
+ 
+@keyframes pulse {
+  0%,100% { transform: translateX(-50%) scale(1); opacity: 0.6; }
+  50%      { transform: translateX(-50%) scale(1.3); opacity: 1; }
+}
+ 
+/* 标题 */
+.hero-date-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,140,56,0.15);
+  border: 1px solid rgba(255,140,56,0.35);
+  border-radius: 40px;
+  padding: 6px 18px;
+  font-size: 13px;
+  color: var(--fire-orange);
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+ 
+.hero-tagline {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 22px;
+  color: var(--sand);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s forwards;
+}
+ 
+.hero-title {
+  font-size: 15px;
+  color: var(--muted);
+  letter-spacing: 4px;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s forwards;
+}
+ 
+/* 关键信息卡 */
+.info-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.8s forwards;
+}
+ 
+.info-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 14px 12px;
+  text-align: center;
+}
+ 
+.info-card .ic-icon { font-size: 20px; margin-bottom: 4px; }
+.info-card .ic-label { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+.info-card .ic-val { font-size: 13px; color: var(--sand); font-weight: 500; line-height: 1.4; }
+ 
+.quota-bar {
+  width: 100%;
+  background: rgba(255,255,255,0.08);
+  border-radius: 40px;
+  height: 6px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+.quota-fill {
+  height: 100%;
+  border-radius: 40px;
+  background: linear-gradient(to right, var(--fire-orange), var(--fire-yellow));
+  width: 60%;
+  animation: fillBar 1.5s 1.5s both;
+}
+@keyframes fillBar {
+  from { width: 0; }
+  to { width: 60%; }
+}
+ 
+.cta-hero {
+  width: 100%;
+  opacity: 0;
+  animation: fadeUp 0.8s 1s forwards;
+}
+ 
+.btn-fire {
+  display: block;
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(135deg, var(--fire-red) 0%, var(--fire-orange) 50%, var(--fire-yellow) 100%);
+  background-size: 200% 100%;
+  color: #fff;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(255,100,30,0.4);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+ 
+.btn-fire:active {
+  transform: scale(0.97);
+  box-shadow: 0 4px 16px rgba(255,100,30,0.3);
+}
+ 
+.btn-fire::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  border-radius: inherit;
+}
+ 
+.scroll-down {
+  position: absolute;
+  bottom: 24px; left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  animation: fadeIn 1s 2s forwards;
+}
+ 
+.scroll-down span { font-size: 11px; color: var(--muted); letter-spacing: 2px; }
+ 
+.chevron {
+  width: 18px; height: 18px;
+  border-right: 2px solid var(--fire-orange);
+  border-bottom: 2px solid var(--fire-orange);
+  transform: rotate(45deg);
+  animation: bounce 1.5s infinite;
+}
+ 
+@keyframes bounce {
+  0%,100% { transform: rotate(45deg) translateY(0); }
+  50%      { transform: rotate(45deg) translateY(5px); }
+}
+ 
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(20px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity:0; } to { opacity:1; }
+}
+ 
+/* ───── SECTION COMMON ───── */
+.section { padding: 56px 24px; }
+ 
+.sec-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--fire-orange);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.sec-eyebrow::before {
+  content:'';
+  width: 20px; height: 1px;
+  background: var(--fire-orange);
+}
+ 
+.sec-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 26px;
+  color: var(--sand-light);
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+ 
+.sec-body {
+  font-size: 14px;
+  line-height: 2;
+  color: rgba(255,255,255,0.6);
+}
+ 
+/* ───── 活动流程 ───── */
+.timeline { padding: 0 24px 56px; }
+ 
+.tl-item {
+  display: flex;
+  gap: 16px;
+  padding-bottom: 28px;
+  position: relative;
+}
+ 
+.tl-item:not(:last-child)::after {
+  content:'';
+  position: absolute;
+  left: 19px; top: 38px;
+  width: 2px;
+  bottom: 0;
+  background: linear-gradient(to bottom, rgba(255,140,56,0.4), transparent);
+}
+ 
+.tl-dot {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--fire-red), var(--fire-orange));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  box-shadow: 0 0 16px rgba(255,100,30,0.4);
+}
+ 
+.tl-content {}
+.tl-time {
+  font-size: 12px;
+  color: var(--fire-orange);
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.tl-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--sand);
+  margin-bottom: 6px;
+}
+.tl-desc {
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.8;
+}
+ 
+/* ───── 规则卡 ───── */
+.rules { padding: 0 24px 56px; display: flex; flex-direction: column; gap: 12px; }
+ 
+.rule-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+ 
+.rule-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+ 
+.rule-card h4 {
+  font-size: 14px;
+  color: var(--sand);
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+ 
+.rule-card p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.7;
+}
+ 
+/* ───── 氛围感图区（emoji拼贴） ───── */
+.vibe-grid {
+  padding: 0 24px 56px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+ 
+.vibe-cell {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  position: relative;
+  overflow: hidden;
+}
+ 
+.vibe-cell.big {
+  grid-column: span 2;
+  aspect-ratio: 2/1;
+  font-size: 36px;
+}
+ 
+.vibe-cell span.label {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.7);
+  margin-top: 4px;
+}
+ 
+.vc-fire   { background: linear-gradient(135deg,#3d0c00,#7a2200); }
+.vc-ocean  { background: linear-gradient(135deg,#001f3f,#0a4d8c); }
+.vc-star   { background: linear-gradient(135deg,#0a0a2e,#1a1a5e); }
+.vc-sunset { background: linear-gradient(135deg,#7a1f00,#c25a00); }
+.vc-beer   { background: linear-gradient(135deg,#2a1800,#5c3800); }
+.vc-moon   { background: linear-gradient(135deg,#050d1a,#0e1f40); }
+ 
+/* ───── 底部CTA ───── */
+.cta-section {
+  padding: 40px 24px 120px;
+  text-align: center;
+}
+ 
+.cta-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 28px;
+  color: var(--sand-light);
+  margin-bottom: 10px;
+}
+ 
+.cta-sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 32px;
+  line-height: 1.8;
+}
+ 
+.quota-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,77,26,0.12);
+  border: 1px solid rgba(255,77,26,0.25);
+  border-radius: 40px;
+  padding: 6px 16px;
+  font-size: 12px;
+  color: #ff8c7a;
+  margin-bottom: 24px;
+}
+ 
+.quota-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--fire-red);
+  animation: pulse-dot 1.2s ease-in-out infinite;
+}
+ 
+@keyframes pulse-dot {
+  0%,100% { opacity:1; transform:scale(1); }
+  50%      { opacity:0.4; transform:scale(0.7); }
+}
+ 
+/* ───── 浮动按钮 ───── */
+.float-bar {
+  position: fixed;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  padding: 12px 24px 28px;
+  background: linear-gradient(to top, var(--ocean-deep) 70%, transparent);
+  z-index: 100;
+}
+ 
+.float-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 17px;
+  background: linear-gradient(135deg, var(--fire-red), var(--fire-orange));
+  color: #fff;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  box-shadow: 0 6px 24px rgba(255,100,30,0.5);
+}
+ 
+/* ───── 弹窗 ───── */
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.8);
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.overlay.open { opacity:1; pointer-events:all; }
+ 
+.sheet {
+  width: 100%; max-width: 480px;
+  margin: 0 auto;
+  background: #0e1c2e;
+  border-top: 2px solid rgba(255,140,56,0.3);
+  border-radius: 20px 20px 0 0;
+  padding: 20px 28px 52px;
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.overlay.open .sheet { transform: translateY(0); }
+ 
+.sheet-handle {
+  width: 40px; height: 4px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 2px;
+  margin: 0 auto 24px;
+}
+ 
+.sheet-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 22px;
+  color: var(--sand);
+  text-align: center;
+  margin-bottom: 6px;
+}
+ 
+.sheet-sub {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 28px;
+  line-height: 1.7;
+}
+ 
+.wechat-box {
+  background: rgba(7,193,96,0.08);
+  border: 1px solid rgba(7,193,96,0.25);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+ 
+.wechat-icon {
+  width: 48px; height: 48px;
+  background: #07C160;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+ 
+.wechat-info .wi-label { font-size: 12px; color: rgba(255,255,255,0.45); margin-bottom: 4px; }
+.wechat-info .wi-num {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1px;
+}
+ 
+.copy-btn {
+  width: 100%;
+  padding: 15px;
+  background: #07C160;
+  color: #fff;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: opacity 0.2s;
+}
+.copy-btn:active { opacity: 0.85; }
+ 
+.tips {
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+  text-align: center;
+  line-height: 1.8;
+}
+ 
+.sheet-close {
+  position: absolute;
+  top: 20px; right: 20px;
+  background: rgba(255,255,255,0.08);
+  border: none;
+  color: rgba(255,255,255,0.5);
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+</style>
+</head>
+<body>
+ 
+<canvas id="starCanvas"></canvas>
+<canvas id="waveCanvas"></canvas>
+ 
+<div class="page">
+ 
+  <!-- ══ HERO ══ -->
+  <section class="hero">
+    <div class="campfire">
+      <div class="fire-ring"></div>
+      <div class="flame-left"></div>
+      <div class="flame-right"></div>
+      <div class="flame-main"></div>
+      <div class="log"></div>
+    </div>
+ 
+    <div class="hero-date-badge">🗓 2026 · 05 · 20 · 白沙门海滩</div>
+ 
+    <div class="hero-tagline">
+      别让缘分停在"下次"<br>
+      让心动像潮水一样<br>
+      漫过所有犹豫
+    </div>
+ 
+    <div class="hero-title">白沙门海滩单身派对</div>
+ 
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="ic-icon">⏰</div>
+        <div class="ic-label">活动时间</div>
+        <div class="ic-val">14:00<br>— 次日 02:00</div>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">📍</div>
+        <div class="ic-label">活动地点</div>
+        <div class="ic-val">海口美兰区<br>白沙门海滩</div>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">👫</div>
+        <div class="ic-label">报名条件</div>
+        <div class="ic-val">20–40岁<br>未婚未恋</div>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">🔥</div>
+        <div class="ic-label">名额进度</div>
+        <div class="ic-val">男女各50名</div>
+        <div class="quota-bar"><div class="quota-fill"></div></div>
+      </div>
+    </div>
+ 
+    <div class="cta-hero">
+      <a href="javascript:void(0)" class="btn-fire" onclick="openSheet()">🔥 我要报名 · 加微信咨询</a>
+    </div>
+ 
+    <div class="scroll-down">
+      <span>活动详情</span>
+      <div class="chevron"></div>
+    </div>
+  </section>
+ 
+  <!-- ══ 关于这场活动 ══ -->
+  <section class="section">
+    <div class="sec-eyebrow">About</div>
+    <h2 class="sec-title">一场真实的相遇<br>从篝火开始</h2>
+    <p class="sec-body">
+      不是相亲局，不是饭局，是一场从下午到深夜的海边冒险。<br><br>
+      一起烤肉看日落、围着篝火做游戏、放孔明灯许愿、守着海风等日出——所有这些，只和同样单身、同样期待的你。
+    </p>
+  </section>
+ 
+  <!-- ══ 活动流程 ══ -->
+  <section class="section" style="padding-bottom:0">
+    <div class="sec-eyebrow">Timeline</div>
+    <h2 class="sec-title">今晚的剧本</h2>
+  </section>
+ 
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot">🎫</div>
+      <div class="tl-content">
+        <div class="tl-time">14:00 — 14:30</div>
+        <div class="tl-title">签到 · 缘分天注定</div>
+        <div class="tl-desc">到场签到后抽签分组，今晚你的队友就是你的第一段缘分。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🎤</div>
+      <div class="tl-content">
+        <div class="tl-time">14:30 — 15:00</div>
+        <div class="tl-title">破冰 · 先说你好</div>
+        <div class="tl-desc">主持人开场，每位参与者自我介绍，游戏打破陌生感，从此不再是陌生人。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🍖</div>
+      <div class="tl-content">
+        <div class="tl-time">15:00 — 18:30</div>
+        <div class="tl-title">烧烤 · 落日余晖下的微醺</div>
+        <div class="tl-desc">领食材、分工合作、自己烤、配啤酒看日落——在留言墙写下你的理想型，也许下一秒就出现了。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🔥</div>
+      <div class="tl-content">
+        <div class="tl-time">18:30 — 19:00</div>
+        <div class="tl-title">篝火 · 爱情宣言时刻</div>
+        <div class="tl-desc">围着篝火坐下，夜幕拉开，每个人再次自我介绍，说出你的爱情宣言。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🎮</div>
+      <div class="tl-content">
+        <div class="tl-time">19:00 — 01:00</div>
+        <div class="tl-title">狂欢 · 心动六小时</div>
+        <div class="tl-desc">三分钟速配 · 真心话大冒险 · 狼人杀 · 爱的抱抱 · 情歌对唱 · 撕名牌爱情保卫战 · 猪八戒背媳妇 · 抢亲环节……尽情跳舞、尽情奏乐、大胆说出爱！</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🏮</div>
+      <div class="tl-content">
+        <div class="tl-time">01:00 — 02:00</div>
+        <div class="tl-title">祈愿 · 与星空道别</div>
+        <div class="tl-desc">放飞孔明灯，手舞仙女棒，让愿望随风而去。结束后，可自由组队等待日出。</div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ══ 氛围拼贴 ══ -->
+  <div class="vibe-grid">
+    <div class="vibe-cell big vc-sunset">🌅<span class="label">落日余晖</span></div>
+    <div class="vibe-cell vc-fire">🔥<span class="label">篝火</span></div>
+    <div class="vibe-cell vc-beer">🍺<span class="label">啤酒微醺</span></div>
+    <div class="vibe-cell vc-ocean">🌊<span class="label">海浪</span></div>
+    <div class="vibe-cell big vc-star">✨ 孔明灯与星空 ✨</div>
+  </div>
+ 
+  <!-- ══ 报名须知 ══ -->
+  <section class="section" style="padding-bottom:0">
+    <div class="sec-eyebrow">Rules</div>
+    <h2 class="sec-title">报名须知</h2>
+  </section>
+ 
+  <div class="rules">
+    <div class="rule-card">
+      <div class="rule-icon">🙋</div>
+      <div>
+        <h4>报名条件</h4>
+        <p>20–40岁，未婚未恋的男女单身青年均可报名，男女名额各50名。</p>
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-icon">💰</div>
+      <div>
+        <h4>费用详情</h4>
+        <p>具体报名费用请加微信咨询，报名成功后锁定名额。</p>
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-icon">👗</div>
+      <div>
+        <h4>着装建议</h4>
+        <p>沙滩便装，穿得舒服比穿得好看更重要。建议备防晒、外套及换洗衣物。</p>
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-icon">📸</div>
+      <div>
+        <h4>带上你的</h4>
+        <p>满满的期待感、一颗开放的心，和充足的手机电量。</p>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ══ 底部CTA ══ -->
+  <section class="cta-section">
+    <h2 class="cta-title">今晚，在白沙门<br>等你赴约</h2>
+    <p class="cta-sub">5月20日，一个关于心动的夜晚<br>名额有限，先到先得</p>
+    <div class="quota-hint">
+      <div class="quota-dot"></div>
+      名额招募中 · 男女各剩余约20席
+    </div>
+    <a href="javascript:void(0)" class="btn-fire" onclick="openSheet()" style="max-width:340px;margin:0 auto;display:block">
+      🔥 立即报名 · 加微信咨询
+    </a>
+  </section>
+ 
+</div><!-- /page -->
+ 
+<!-- 浮动按钮 -->
+<div class="float-bar">
+  <a href="javascript:void(0)" class="float-btn" onclick="openSheet()">
+    🔥 立即报名
+  </a>
+</div>
+ 
+<!-- 弹窗 -->
+<div class="overlay" id="overlay" onclick="closeSheet(event)">
+  <div class="sheet" style="position:relative">
+    <button class="sheet-close" onclick="closeSheet()">✕</button>
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">加微信 · 报名咨询</div>
+    <div class="sheet-sub">
+      复制下方微信号，添加好友后<br>
+      告知「白沙门报名」即可
+    </div>
+    <div class="wechat-box">
+      <div class="wechat-icon">💬</div>
+      <div class="wechat-info">
+        <div class="wi-label">微信号</div>
+        <div class="wi-num">16689669385</div>
+      </div>
+    </div>
+    <button class="copy-btn" onclick="copyWechat()">复制微信号</button>
+    <div class="tips">
+      添加时请备注「白沙门报名」<br>
+      客服将在工作时间尽快回复你 🌊
+    </div>
+  </div>
+</div>
+ 
+<script>
+/* ── 星空 ── */
+(function(){
+  const c = document.getElementById('starCanvas');
+  const ctx = c.getContext('2d');
+  let stars = [];
+ 
+  function resize(){
+    c.width = window.innerWidth;
+    c.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+ 
+  for(let i=0;i<120;i++){
+    stars.push({
+      x: Math.random(),
+      y: Math.random() * 0.7,
+      r: Math.random() * 1.4 + 0.3,
+      a: Math.random(),
+      speed: Math.random() * 0.008 + 0.003,
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+ 
+  let t = 0;
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    t += 0.016;
+    stars.forEach(s=>{
+      const alpha = s.a * (0.5 + 0.5 * Math.sin(t * s.speed * 60 + s.phase));
+      ctx.beginPath();
+      ctx.arc(s.x * c.width, s.y * c.height, s.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(255,240,210,${alpha})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+ 
+/* ── 波浪 ── */
+(function(){
+  const c = document.getElementById('waveCanvas');
+  const ctx = c.getContext('2d');
+ 
+  function resize(){
+    c.width = window.innerWidth;
+    c.height = 220;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+ 
+  let t = 0;
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    const waves = [
+      { amp:22, freq:0.012, speed:0.018, color:'rgba(14,50,84,1)',   y:0.55 },
+      { amp:18, freq:0.018, speed:0.025, color:'rgba(10,31,53,0.8)', y:0.65 },
+      { amp:14, freq:0.025, speed:0.035, color:'rgba(5,13,26,0.9)',  y:0.75 },
+    ];
+    waves.forEach(w=>{
+      ctx.beginPath();
+      const baseY = c.height * w.y;
+      ctx.moveTo(0, baseY);
+      for(let x=0;x<=c.width;x+=4){
+        const y = baseY + Math.sin(x * w.freq + t * w.speed * 60) * w.amp
+                        + Math.sin(x * w.freq * 1.7 + t * w.speed * 40) * (w.amp * 0.5);
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(c.width, c.height);
+      ctx.lineTo(0, c.height);
+      ctx.closePath();
+      ctx.fillStyle = w.color;
+      ctx.fill();
+    });
+    t += 0.016;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+ 
+/* ── 弹窗 ── */
+function openSheet(){
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeSheet(e){
+  if(!e || e.target === document.getElementById('overlay')){
+    document.getElementById('overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+ 
+/* ── 复制微信号 ── */
+function copyWechat(){
+  const num = '16689669385';
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(num).then(()=>showCopied());
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = num;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showCopied();
+  }
+}
+function showCopied(){
+  const btn = document.querySelector('.copy-btn');
+  btn.textContent = '✅ 已复制，去微信添加吧';
+  btn.style.background = '#07C160';
+  setTimeout(()=>{
+    btn.textContent = '复制微信号';
+  }, 3000);
+}
+ 
+/* ── 滚动后显示浮动按钮 ── */
+const floatBar = document.querySelector('.float-bar');
+window.addEventListener('scroll', ()=>{
+  floatBar.style.opacity = window.scrollY > 80 ? '1' : '0';
+});
+floatBar.style.opacity = '0';
+floatBar.style.transition = 'opacity 0.4s';
+</script>
+</body>
+</html>
+ 
